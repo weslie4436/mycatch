@@ -43,7 +43,7 @@
     var k = el("span", "kind" + (yt ? " yt" : "")); k.appendChild(icon(yt ? "yt" : "web")); li.appendChild(k);
     var b = el("div", "body");
     b.appendChild(el("div", "title", j.title || j.file || host(j.url)));
-    var running = j.status === "下載中" || j.status === "上字幕";
+    var running = j.status === "下載中" || j.status === "上字幕" || j.status === "整理中";
     var p = pct(j.progress);
     if (running) {
       var bar = el("div", "bar"), fill = el("i"); fill.style.width = (p == null ? 8 : p) + "%"; bar.appendChild(fill); b.appendChild(bar);
@@ -52,6 +52,7 @@
     if (j.file) { sub.appendChild(icon("file")); sub.appendChild(document.createTextNode(j.file)); }
     else sub.appendChild(document.createTextNode(j.url.replace(/^https?:\/\/(www\.)?/i, "")));
     b.appendChild(sub);
+    if (j.message && (running || (j.status === "完成" && j.message !== "完成"))) b.appendChild(el("div", "sub", j.message));
     if (j.status === "失敗" && j.message) b.appendChild(el("div", "why", j.message));
     li.appendChild(b);
     var st = el("span", "state");
