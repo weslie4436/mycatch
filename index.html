@@ -6,42 +6,45 @@
 <meta name="apple-mobile-web-app-capable" content="yes"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-title" content="MyCatch"/>
-<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
-<meta name="theme-color" content="#f6f7f5"/>
-<link rel="apple-touch-icon" href="./icons/icon-180.png?v=3"/>
-<link rel="icon" type="image/png" href="./icons/icon-192.png?v=3"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black"/>
+<meta name="theme-color" content="#07060f"/>
+<link rel="apple-touch-icon" href="./icons/icon-180.png?v=4"/>
+<link rel="icon" type="image/png" href="./icons/icon-192.png?v=4"/>
 <title>MyCatch</title>
-<link rel="stylesheet" href="./app.css?v=2"/>
+<link rel="stylesheet" href="./app.css?v=3"/>
 <script src="./config.js?v=1797236837"></script>
 </head>
 <body>
+<!--pixel-sprite-->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-catch" viewBox="0 0 24 24"><path d="M12 3v11M7.5 9.5 12 14l4.5-4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
-  <symbol id="i-paste" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-  <symbol id="i-spin" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 1-8.5 8.5"/></symbol>
-  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></symbol>
-  <symbol id="i-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 2.5 14.4 0 17M12 3.5c-2.5 2.6-2.5 14.4 0 17"/></symbol>
-  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l2.5 2.5M14 9l2 2"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5z"/><path d="M14 3.5v5h5"/></symbol>
+  <symbol id="i-logo" viewBox="0 0 16 16"><rect width="16" height="16" fill="#07060f"/><path fill="#999999" d="M14 0h1v1h-1z"/><path fill="#ffffff" d="M1 1h1v1h-1z"/><path fill="#e8ecf5" d="M3 1h8v1h-8zM2 2h1v1h-1zM11 2h1v1h-1zM1 3h1v1h-1zM12 3h1v1h-1zM1 4h1v1h-1zM12 4h1v1h-1zM1 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM12 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM1 8h1v1h-1zM12 8h1v1h-1zM2 9h1v1h-1zM11 9h1v1h-1zM3 10h7v1h-7zM11 11h1v1h-1zM12 12h1v1h-1zM13 13h1v1h-1zM14 14h1v1h-1zM15 15h1v1h-1z"/><path fill="#87898e" d="M3 2h1v1h-1zM10 2h1v1h-1zM2 3h1v1h-1zM11 3h1v1h-1zM2 8h1v1h-1zM11 8h1v1h-1zM3 9h1v1h-1zM10 9h1v1h-1zM10 10h1v1h-1zM10 11h1v1h-1zM11 12h1v1h-1zM12 13h1v1h-1zM13 14h1v1h-1zM14 15h1v1h-1z"/><path fill="#cccccc" d="M15 3h1v1h-1z"/><path fill="#52e0ff" d="M5 4h1v1h-1zM5 5h2v1h-2zM5 6h3v1h-3zM5 7h4v1h-4zM5 8h3v1h-3zM5 9h2v1h-2z"/><path fill="#808080" d="M0 14h1v1h-1z"/><path fill="#b2b2b2" d="M2 15h1v1h-1z"/></symbol>
+  <symbol id="i-word" viewBox="0 0 41 9"><path fill="#e8ecf5" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h2v1h-2zM3 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM6 5h1v1h-1zM9 5h2v1h-2zM0 6h1v1h-1zM4 6h1v1h-1zM7 6h2v1h-2zM10 6h1v1h-1zM10 7h1v1h-1zM7 8h3v1h-3z"/><path fill="#52e0ff" d="M13 0h3v1h-3zM25 0h1v1h-1zM36 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM25 1h1v1h-1zM36 1h1v1h-1zM12 2h1v1h-1zM19 2h3v1h-3zM24 2h4v1h-4zM31 2h3v1h-3zM36 2h1v1h-1zM38 2h2v1h-2zM12 3h1v1h-1zM22 3h1v1h-1zM25 3h1v1h-1zM30 3h1v1h-1zM36 3h2v1h-2zM40 3h1v1h-1zM12 4h1v1h-1zM19 4h4v1h-4zM25 4h1v1h-1zM30 4h1v1h-1zM36 4h1v1h-1zM40 4h1v1h-1zM12 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM25 5h1v1h-1zM28 5h1v1h-1zM30 5h1v1h-1zM34 5h1v1h-1zM36 5h1v1h-1zM40 5h1v1h-1zM13 6h3v1h-3zM19 6h4v1h-4zM26 6h2v1h-2zM31 6h3v1h-3zM36 6h1v1h-1zM40 6h1v1h-1z"/></symbol>
+  <symbol id="i-paste" viewBox="0 0 12 12"><path d="M4 0h4v1h-4zM1 1h2v1h-2zM4 1h1v1h-1zM7 1h1v1h-1zM9 1h2v1h-2zM1 2h1v1h-1zM4 2h4v1h-4zM10 2h1v1h-1zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM3 4h6v1h-6zM10 4h1v1h-1zM1 5h1v1h-1zM10 5h1v1h-1zM1 6h1v1h-1zM3 6h6v1h-6zM10 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM3 8h4v1h-4zM10 8h1v1h-1zM1 9h1v1h-1zM10 9h1v1h-1zM1 10h10v1h-10z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 12 12"><path d="M5 1h2v1h-2zM4 2h4v1h-4zM3 3h6v1h-6zM2 4h8v1h-8zM1 5h3v1h-3zM5 5h2v1h-2zM8 5h3v1h-3zM5 6h2v1h-2zM5 7h2v1h-2zM5 8h2v1h-2zM5 9h2v1h-2zM5 10h2v1h-2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 12 12"><path d="M9 2h2v1h-2zM8 3h3v1h-3zM7 4h3v1h-3zM1 5h2v1h-2zM6 5h3v1h-3zM1 6h3v1h-3zM5 6h3v1h-3zM2 7h5v1h-5zM3 8h3v1h-3zM4 9h1v1h-1z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 12 12"><path d="M2 2h2v1h-2zM8 2h2v1h-2zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM4 6h4v1h-4zM3 7h6v1h-6zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h2v1h-2zM8 9h2v1h-2z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 12 12"><path d="M4 1h4v1h-4zM2 2h2v1h-2zM8 2h2v1h-2zM1 3h1v1h-1zM5 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM5 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM5 6h4v1h-4zM11 6h1v1h-1zM1 7h1v1h-1zM10 7h1v1h-1zM1 8h1v1h-1zM10 8h1v1h-1zM2 9h2v1h-2zM8 9h2v1h-2zM4 10h4v1h-4z"/></symbol>
+  <symbol id="i-spin" viewBox="0 0 12 12"><path d="M4 1h4v1h-4zM2 2h2v1h-2zM8 2h2v1h-2zM1 3h1v1h-1zM10 3h1v1h-1zM1 4h1v1h-1zM10 4h1v1h-1zM0 5h1v1h-1zM11 5h1v1h-1zM0 6h1v1h-1zM1 7h1v1h-1zM1 8h1v1h-1zM2 9h2v1h-2zM4 10h2v1h-2z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 12 12"><path d="M1 2h10v1h-10zM0 3h1v1h-1zM11 3h1v1h-1zM0 4h1v1h-1zM5 4h1v1h-1zM11 4h1v1h-1zM0 5h1v1h-1zM5 5h2v1h-2zM11 5h1v1h-1zM0 6h1v1h-1zM5 6h3v1h-3zM11 6h1v1h-1zM0 7h1v1h-1zM5 7h2v1h-2zM11 7h1v1h-1zM0 8h1v1h-1zM5 8h1v1h-1zM11 8h1v1h-1zM1 9h10v1h-10z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 12 12"><path d="M4 1h4v1h-4zM2 2h2v1h-2zM5 2h2v1h-2zM8 2h2v1h-2zM1 3h1v1h-1zM5 3h2v1h-2zM10 3h1v1h-1zM1 4h1v1h-1zM5 4h2v1h-2zM10 4h1v1h-1zM1 5h10v1h-10zM1 6h1v1h-1zM5 6h2v1h-2zM10 6h1v1h-1zM1 7h1v1h-1zM5 7h2v1h-2zM10 7h1v1h-1zM2 8h2v1h-2zM5 8h2v1h-2zM8 8h2v1h-2zM4 9h4v1h-4z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 12 12"><path d="M1 3h3v1h-3zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM2 5h1v1h-1zM4 5h7v1h-7zM0 6h1v1h-1zM4 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM1 7h3v1h-3zM8 7h1v1h-1zM10 7h1v1h-1z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 12 12"><path d="M1 1h6v1h-6zM1 2h1v1h-1zM6 2h2v1h-2zM1 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM6 4h4v1h-4zM1 5h1v1h-1zM9 5h1v1h-1zM1 6h1v1h-1zM9 6h1v1h-1zM1 7h1v1h-1zM9 7h1v1h-1zM1 8h1v1h-1zM9 8h1v1h-1zM1 9h9v1h-9z"/></symbol>
 </svg>
+<!--/pixel-sprite-->
 
 <main class="wrap">
   <header class="top">
-    <div class="brand"><span class="logo"><svg><use href="#i-catch"/></svg></span><span class="name">MyCatch</span></div>
+    <h1 class="brand"><svg class="logo" aria-hidden="true"><use href="#i-logo"/></svg><svg class="word" role="img" aria-label="MyCatch"><use href="#i-word"/></svg></h1>
     <span class="net" id="net" role="img" aria-label="家裡電腦狀態"></span>
   </header>
 
   <section id="gate" class="gate" hidden>
-    <span class="gate-icon"><svg><use href="#i-key"/></svg></span>
+    <span class="gate-icon px"><svg><use href="#i-key"/></svg></span>
     <p>請用鑰匙網址打開</p>
   </section>
 
   <section id="desk" hidden>
-    <div class="box">
+    <div class="box px">
       <textarea id="urls" rows="3" placeholder="https://" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>
       <div class="box-bar">
         <button class="icon-btn" id="paste" aria-label="貼上"><svg><use href="#i-paste"/></svg></button>
@@ -53,6 +56,6 @@
     <ul class="jobs" id="jobs"></ul>
   </section>
 </main>
-<script src="./app.js?v=4"></script>
+<script src="./app.js?v=5"></script>
 </body>
 </html>
