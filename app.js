@@ -5,7 +5,8 @@
   var timer = null, token = "";
   var m = /[#&]k=([A-Za-z0-9_-]{16,128})/.exec(location.hash || "");
   try {
-    if (m) { localStorage.setItem(KEY, m[1]); history.replaceState(null, "", location.pathname + location.search); }
+    // 鑰匙留在網址上：iPhone「加入主畫面」會記住目前網址，主畫面 App 和 Safari 的儲存空間不共用。
+    if (m) localStorage.setItem(KEY, m[1]);
     token = localStorage.getItem(KEY) || "";
   } catch (e) { token = m ? m[1] : ""; }
 
