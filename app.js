@@ -40,7 +40,7 @@
   function card(j) {
     var yt = j.mode === "youtube";
     var running = j.status === "下載中" || j.status === "上字幕" || j.status === "整理中";
-    var li = el("li", "job px" + (running ? " is-run" : j.status === "失敗" ? " is-bad" : ""));
+    var li = el("li", "job" + (running ? " is-run" : j.status === "失敗" ? " is-bad" : ""));
     var k = el("span", "kind" + (yt ? " yt" : "")); k.appendChild(icon(yt ? "yt" : "web")); li.appendChild(k);
     var b = el("div", "body");
     b.appendChild(el("div", "title", j.title || j.file || host(j.url)));
@@ -66,7 +66,7 @@
 
   function render(jobs) {
     var ul = $("jobs"); ul.innerHTML = "";
-    if (!jobs.length) { var e = el("li", "empty"); e.appendChild(icon("logo")); e.appendChild(document.createTextNode("貼上網址，按右下角派工")); ul.appendChild(e); return; }
+    if (!jobs.length) { var e = el("li", "empty"); e.appendChild(icon("catch")); e.appendChild(document.createTextNode("貼上網址，按右下角派工")); ul.appendChild(e); return; }
     jobs.forEach(function (j) { ul.appendChild(card(j)); });
   }
 
