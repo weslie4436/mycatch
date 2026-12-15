@@ -37,7 +37,7 @@
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
   function pct(p) { var r = /(\d+(?:\.\d+)?)\s*%/.exec(p || ""); return r ? Math.min(100, Math.round(parseFloat(r[1]))) : null; }
 
-  function card(j) {
+  function card(j, idx, nq) {
     var yt = j.mode === "youtube";
     var running = j.status === "下載中" || j.status === "上字幕" || j.status === "整理中";
     var li = el("li", "job" + (running ? " is-run" : j.status === "失敗" ? " is-bad" : ""));
@@ -61,17 +61,59 @@
     else if (running) { st.className += " run"; if (p != null) st.appendChild(document.createTextNode(p + "%")); st.appendChild(icon("spin")); }
     else { st.appendChild(icon("clock")); st.setAttribute("aria-label", "排隊中"); }
     li.appendChild(st);
+    var acts = actions(j, idx, nq);
+    if (acts) b.appendChild(acts);
     return li;
+  }
+
+  // 排隊的單可以上移、下移、刪除；結束的單可以從清單清掉。刪除要按兩下，避免誤觸。
+  var armed = { id: "", until: 0 };
+  function actions(j, idx, nq) {
+    var queued = j.status === "排隊中";
+    if (!queued && j.status !== "失敗" && j.status !== "已取消") return null;
+    var row = el("div", "acts");
+    function btn(name, label, fn, off) {
+      var x = el("button", "act"); x.type = "button"; x.setAttribute("aria-label", label); x.appendChild(icon(name));
+      if (off) x.disabled = true; else x.addEventListener("click", fn);
+      row.appendChild(x); return x;
+    }
+    if (queued) {
+      btn("up", "往前排", function () { act("/api/jobs/move", { id: j.id, delta: -1 }); }, idx === 0);
+      btn("down", "往後排", function () { act("/api/jobs/move", { id: j.id, delta: 1 }); }, idx === nq - 1);
+    }
+    var sure = armed.id === j.id && Date.now() < armed.until;
+    var del = btn("trash", queued ? "刪除這張單" : "從清單清掉", function () {
+      if (armed.id === j.id && Date.now() < armed.until) { armed.id = ""; act("/api/jobs/remove", { id: j.id }); return; }
+      armed = { id: j.id, until: Date.now() + 3000 }; refresh();
+      setTimeout(function () { if (armed.id === j.id && Date.now() >= armed.until) { armed.id = ""; refresh(); } }, 3100);
+    });
+    del.className += " del" + (sure ? " sure" : "");
+    if (sure) del.appendChild(document.createTextNode(queued ? "確定刪除" : "確定清掉"));
+    return row;
+  }
+
+  function act(path, body) {
+    gen++;
+    api(path, { method: "POST", body: body }).then(function (r) {
+      if (r.code === 200) { msg(""); render(r.data.jobs || []); }
+      else if (r.code === 401) show("gate");
+      else { msg(r.data.error || "沒有改成", true); refresh(); }
+    }).catch(function () { msg("連不上家裡電腦", true); });
   }
 
   function render(jobs) {
     var ul = $("jobs"); ul.innerHTML = "";
     if (!jobs.length) { var e = el("li", "empty"); e.appendChild(icon("catch")); e.appendChild(document.createTextNode("貼上網址，按右下角派工")); ul.appendChild(e); return; }
-    jobs.forEach(function (j) { ul.appendChild(card(j)); });
+    var q = jobs.filter(function (j) { return j.status === "排隊中"; });
+    jobs.forEach(function (j) { ul.appendChild(card(j, q.indexOf(j), q.length)); });
   }
 
+  // 每次改動清單就換一代；改動前發出去的查詢晚回來時丟掉，免得把舊清單畫回去。
+  var gen = 0;
   function refresh() {
+    var mine = gen;
     api("/api/jobs").then(function (r) {
+      if (mine !== gen) return;
       if (r.code === 401) { token = ""; try { localStorage.removeItem(KEY); } catch (e) {} show("gate"); return; }
       render(r.data.jobs || []);
     }).catch(function () {});
@@ -82,7 +124,7 @@
 
   function enter() { show("desk"); refresh(); if (!timer) timer = setInterval(refresh, 3000); }
 
-  $("urls").addEventListener("input", function () { count(); msg(""); });
+  $("urls").addEventListener("input", function () { count(); msg(""); dupes(null); });
 
   $("paste").addEventListener("click", function () {
     if (!navigator.clipboard || !navigator.clipboard.readText) { $("urls").focus(); return; }
@@ -93,17 +135,46 @@
     }).catch(function () { $("urls").focus(); });
   });
 
-  $("send").addEventListener("click", function () {
-    var urls = lines();
-    if (!urls.length) { msg("請貼 http 開頭的網址", true); $("urls").focus(); return; }
+  function send(urls, force) {
     if ($("send").classList.contains("busy")) return;
     $("send").classList.add("busy");
-    api("/api/jobs", { method: "POST", body: { mode: "auto", urls: urls } }).then(function (r) {
-      if (r.code === 200) { $("urls").value = ""; count(); msg(""); refresh(); }
+    api("/api/jobs", { method: "POST", body: { mode: "auto", urls: urls, force: !!force } }).then(function (r) {
+      if (r.code === 200) { $("urls").value = ""; count(); msg(""); dupes(null); refresh(); }
       else if (r.code === 401) { show("gate"); }
+      else if (r.code === 409 && r.data.dupes) { msg(""); dupes(r.data.dupes, urls); }
       else msg(r.data.error || "派工失敗", true);
     }).catch(function () { msg("連不上家裡電腦", true); })
       .then(function () { $("send").classList.remove("busy"); });
+  }
+
+  // 重複提醒：列出進過的貨，讓使用者選略過或照抓。
+  function dupes(list, urls) {
+    var box = $("dupes");
+    if (!list) { box.hidden = true; return; }
+    var ul = $("dupe-list"); ul.innerHTML = "";
+    list.forEach(function (d) {
+      var li = el("li");
+      li.appendChild(el("span", "dupe-url", d.url.replace(/^https?:\/\/(www\.)?/i, "")));
+      li.appendChild(el("span", "dupe-why", d.why));
+      ul.appendChild(li);
+    });
+    var seen = list.map(function (d) { return d.url; });
+    var rest = urls.filter(function (u) { return seen.indexOf(u) === -1; });
+    $("dupe-title").textContent = rest.length ? "有 " + list.length + " 筆下載過了" : (list.length > 1 ? "這 " + list.length + " 筆都下載過了" : "這筆下載過了");
+    $("dupe-skip").textContent = rest.length ? "只抓新的 " + rest.length + " 筆" : "不抓了";
+    $("dupe-force").textContent = rest.length ? "全部照抓" : "仍要下載";
+    $("dupe-skip").onclick = function () {
+      if (rest.length) send(rest, true);
+      else { $("urls").value = ""; count(); dupes(null); }
+    };
+    $("dupe-force").onclick = function () { send(urls, true); };
+    box.hidden = false;
+  }
+
+  $("send").addEventListener("click", function () {
+    var urls = lines();
+    if (!urls.length) { msg("請貼 http 開頭的網址", true); $("urls").focus(); return; }
+    send(urls, false);
   });
 
   if (!ORIGIN && location.hostname.indexOf("github.io") !== -1) {

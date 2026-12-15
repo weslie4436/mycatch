@@ -57,6 +57,24 @@ textarea::placeholder{color:var(--mut);opacity:.7}
 .state svg{width:20px;height:20px}
 .state.run svg{animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+.acts{display:flex;gap:6px;margin-top:8px}
+.act{height:34px;min-width:34px;padding:0 6px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:4px;color:var(--ac);background:var(--acbg);font-size:13px;font-weight:600}
+.act svg{width:18px;height:18px}
+.act:disabled{opacity:.35;cursor:default}
+.act:active:not(:disabled){transform:scale(.93)}
+.act.del{margin-left:auto;color:var(--bad);background:var(--badbg)}
+.act.del.sure{background:var(--bad);color:#fff;padding:0 10px}
+.act:focus-visible,.dupe-btn:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+
+.dupes{background:var(--card);border:1.5px solid var(--badbg);border-radius:18px;padding:12px 14px;margin-top:12px;box-shadow:var(--soft)}
+.dupe-title{margin:0 0 6px;font-weight:700;color:var(--bad)}
+.dupe-list{list-style:none;margin:0 0 10px;padding:0;font-size:13px}
+.dupe-list li{display:flex;gap:8px;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)}
+.dupe-url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
+.dupe-why{flex:none;font-weight:600}
+.dupe-bar{display:flex;gap:8px}
+.dupe-btn{flex:1;min-height:42px;border-radius:13px;background:var(--acbg);color:var(--ac);font-weight:700;font-size:14px;padding:0 10px}
+.dupe-btn.go{background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .empty{text-align:center;color:var(--mut);padding:44px 0;font-size:13px}
 .empty svg{display:block;width:44px;height:44px;margin:0 auto 10px;color:var(--ac);opacity:.45;stroke-width:1.8}
 @media (prefers-reduced-motion:reduce){.state.run svg{animation:none}.bar i{transition:none}}
