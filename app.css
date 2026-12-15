@@ -73,7 +73,7 @@ textarea::placeholder{color:var(--mut);opacity:.7}
 .dupe-url{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut)}
 .dupe-why{flex:none;font-weight:600}
 .dupe-bar{display:flex;gap:8px}
-.dupe-btn{flex:1;min-height:42px;border-radius:13px;background:var(--acbg);color:var(--ac);font-weight:700;font-size:14px;padding:0 10px}
+.dupe-btn{flex:1;min-height:42px;border-radius:13px;background:var(--acbg);color:var(--ac);font-weight:700;font-size:14px;padding:0 10px;white-space:nowrap}
 .dupe-btn.go{background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .empty{text-align:center;color:var(--mut);padding:44px 0;font-size:13px}
 .empty svg{display:block;width:44px;height:44px;margin:0 auto 10px;color:var(--ac);opacity:.45;stroke-width:1.8}
