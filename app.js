@@ -32,6 +32,7 @@
     $("gate").hidden = which !== "gate";
     $("desk").hidden = which !== "desk";
     if (which !== "desk" && timer) { clearInterval(timer); timer = null; }
+    if (which !== "desk" && chartTimer) { clearInterval(chartTimer); chartTimer = null; }
   }
 
   function host(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } }
@@ -122,7 +123,73 @@
   function lines() { return $("urls").value.split(/\s+/).map(function (s) { return s.trim(); }).filter(function (s) { return /^https?:\/\//i.test(s); }); }
   function count() { var n = lines().length; $("count").textContent = n > 1 ? "× " + n : ""; }
 
-  function enter() { show("desk"); refresh(); if (!timer) timer = setInterval(refresh, 3000); }
+  // 排行榜：家裡電腦定時看日、韓熱門歌曲榜，前幾名裡音樂庫還沒有的就讓按鈕亮起來；按了才派工（只做 MP3）。
+  var chartTimer = null, chartData = null;
+  function ago(sec) {
+    if (!sec) return "還沒檢查過";
+    var m = Math.round((Date.now() / 1000 - sec) / 60);
+    return m < 1 ? "剛剛檢查" : m < 60 ? m + " 分鐘前檢查" : m < 1440 ? Math.round(m / 60) + " 小時前檢查" : Math.round(m / 1440) + " 天前檢查";
+  }
+  function loadCharts() {
+    api("/api/charts").then(function (r) { if (r.code === 200) drawCharts(r.data); }).catch(function () {});
+  }
+  function chartAct(path, body) {
+    api(path, { method: "POST", body: body || {} }).then(function (r) {
+      if (r.code === 200) {
+        drawCharts(r.data.charts || r.data);
+        if (r.data.queued != null) { msg(r.data.queued ? "已派 " + r.data.queued + " 首（只做 MP3）" : "沒有要抓的新歌"); refresh(); }
+      } else if (r.code === 401) show("gate");
+      else msg(r.data.error || "沒有成功", true);
+    }).catch(function () { msg("連不上家裡電腦", true); });
+  }
+  function drawCharts(d) {
+    chartData = d;
+    if (d.busy) setTimeout(loadCharts, 5000);  // 檢查要一兩分鐘，檢查中看得勤一點
+    var n = d.new_total || 0, btn = $("chart-btn");
+    btn.hidden = false;
+    btn.classList.toggle("lit", n > 0);
+    $("chart-n").hidden = !n; $("chart-n").textContent = n;
+    btn.setAttribute("aria-label", n ? "排行榜有 " + n + " 首新歌" : "排行榜");
+    var when = $("ch-when");
+    when.textContent = d.busy ? "正在檢查…" : d.error ? ago(d.checked_at) + "；" + d.error : ago(d.checked_at) + "，前 " + (d.top || 20) + " 名";
+    when.className = "ch-when" + (d.error ? " err" : "");
+    var box = $("ch-list"); box.innerHTML = "";
+    (d.charts || []).forEach(function (c) {
+      var g = el("div", "ch-group"), head = el("div", "ch-gh");
+      head.appendChild(el("span", "ch-name", c.label || c.name));
+      if (c["new"].length) {
+        var b = el("button", "act", "抓這 " + c["new"].length + " 首"); b.type = "button";
+        b.addEventListener("click", function () { chartAct("/api/charts/fetch", { name: c.name }); });
+        head.appendChild(b);
+      }
+      g.appendChild(head);
+      if (!c["new"].length) g.appendChild(el("p", "ch-none", "都有了"));
+      else {
+        var ul = el("ul", "ch-songs");
+        c["new"].forEach(function (s) {
+          var li = el("li"); li.appendChild(el("span", "ch-rank", s.rank)); li.appendChild(el("span", "ch-t", s.title)); ul.appendChild(li);
+        });
+        g.appendChild(ul);
+      }
+      box.appendChild(g);
+    });
+    var all = $("ch-all");
+    all.hidden = !n || (d.charts || []).filter(function (c) { return c["new"].length; }).length < 2;
+    all.textContent = "全部抓 " + n + " 首";
+  }
+  $("chart-btn").addEventListener("click", function () {
+    var open = $("charts").hidden;
+    $("charts").hidden = !open; $("chart-btn").setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) loadCharts();
+  });
+  $("ch-check").addEventListener("click", function () { chartAct("/api/charts/check"); });
+  $("ch-all").addEventListener("click", function () { chartAct("/api/charts/fetch", {}); });
+
+  function enter() {
+    show("desk"); refresh(); loadCharts();
+    if (!timer) timer = setInterval(refresh, 3000);
+    if (!chartTimer) chartTimer = setInterval(loadCharts, 60000);
+  }
 
   $("urls").addEventListener("input", function () { count(); msg(""); dupes(null); });
 

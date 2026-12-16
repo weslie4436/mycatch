@@ -77,4 +77,27 @@ textarea::placeholder{color:var(--mut);opacity:.7}
 .dupe-btn.go{background:var(--grad);color:#fff;box-shadow:var(--glow)}
 .empty{text-align:center;color:var(--mut);padding:44px 0;font-size:13px}
 .empty svg{display:block;width:44px;height:44px;margin:0 auto 10px;color:var(--ac);opacity:.45;stroke-width:1.8}
-@media (prefers-reduced-motion:reduce){.state.run svg{animation:none}.bar i{transition:none}}
+
+.top-r{display:flex;align-items:center;gap:12px}
+.chart-btn{position:relative;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:var(--mut);background:var(--card);box-shadow:var(--soft);transition:color .3s,background .3s,box-shadow .3s}
+.chart-btn.lit{color:#fff;background:var(--grad);box-shadow:var(--glow);animation:pulse 2.4s ease-in-out infinite}
+.chart-btn[hidden],.badge[hidden]{display:none}
+.chart-btn:active{transform:scale(.93)}
+.chart-btn:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--bad);color:#fff;font-size:12px;line-height:20px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--bg)}
+@keyframes pulse{0%,100%{box-shadow:var(--glow)}50%{box-shadow:0 0 0 7px rgba(47,123,255,.18),var(--glow)}}
+.charts{background:var(--card);border-radius:18px;padding:12px 14px 14px;margin-top:12px;box-shadow:var(--soft)}
+.ch-head{display:flex;align-items:center;justify-content:space-between}
+.ch-title{margin:0;font-weight:700}
+.ch-when{margin:2px 0 8px;font-size:12px;color:var(--mut)}
+.ch-when.err{color:var(--bad)}
+.ch-group{margin-top:8px}
+.ch-gh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.ch-name{font-size:14px;font-weight:700}
+.ch-songs{list-style:none;margin:0;padding:0;font-size:13px}
+.ch-songs li{display:flex;gap:8px;padding:3px 0;min-width:0}
+.ch-rank{flex:none;width:22px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+.ch-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-none{font-size:13px;color:var(--mut);margin:2px 0 6px}
+.ch-all{width:100%;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.state.run svg{animation:none}.bar i{transition:none}.chart-btn.lit{animation:none}}
