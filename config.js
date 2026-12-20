@@ -1,1 +1,1 @@
-window.VAULT_ORIGIN = "https://absolute-estate-addition-richards.trycloudflare.com";
+window.VAULT_ORIGIN = "https://surface-chrome-rainbow-brain.trycloudflare.com";
